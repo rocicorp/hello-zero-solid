@@ -5,6 +5,7 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@rocicorp/zero'
+  - '@rocicorp/lock@2.0.2'
 
 overrides:
   postgres: 3.4.7
