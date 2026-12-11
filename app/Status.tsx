@@ -8,6 +8,8 @@ export function Status() {
       {(() => {
         const s = state();
         switch (s.name) {
+          case "initializing":
+            return <div>⏳ Initializing...</div>;
           case "connecting":
             return <div title={s.reason}>🔄 Connecting...</div>;
           case "connected":
@@ -18,8 +20,14 @@ export function Status() {
             return <div title={s.reason}>❌ Error</div>;
           case "needs-auth":
             return <div>🔐 Session expired</div>;
-          default:
-            throw new Error(`Unexpected connection state: ${s.name}`);
+          case "closed":
+            return <div title={s.reason}>⏹️ Closed</div>;
+          default: {
+            const unexpected: never = s;
+            throw new Error(
+              `Unexpected connection state: ${JSON.stringify(unexpected)}`,
+            );
+          }
         }
       })()}
     </>
